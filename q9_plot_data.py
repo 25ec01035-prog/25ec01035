@@ -1,18 +1,10 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-
-# Load the data
 df = pd.read_csv("id_vgs.csv")
-
-# Check column names
 print(df.columns)
-
-# Get V_GS and I_D
 vgs = df["V_GS (V)"].to_numpy()
 id_mA = df["I_D (mA)"].to_numpy()
-
-# Calculate transconductanceS
 gm = np.gradient(id_mA, vgs)   # mA/V
 
 # Find peak gm
